@@ -33,6 +33,14 @@ The change is memory-only. It is discarded when WeChat quits and is reapplied at
 ./build.sh
 ```
 
+## Prebuilt binary
+
+An arm64 build is available at [`bin/wechat419-login-compat`](bin/wechat419-login-compat) and on the GitHub Releases page. It is ad-hoc signed with the same entitlement. A downloaded copy may be quarantined by macOS; if needed, remove the quarantine attribute:
+
+```bash
+xattr -d com.apple.quarantine wechat419-login-compat
+```
+
 ## Install
 
 ```bash
@@ -65,3 +73,7 @@ rm -rf "$HOME/Library/Application Support/wechat-419-login-helper"
 - The binary is ad-hoc signed with `com.apple.security.cs.debugger` so it can access the app's task port.
 - The tool relies on `UnifiedPCMac` being in the same heap object at the same 0x28 offset. A future OS or app change may break that layout.
 - It does not extract SQLCipher/database keys or read chat content.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
